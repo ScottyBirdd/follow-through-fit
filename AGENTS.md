@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Calorie maths lives in `src/lib/calories.ts` as pure functions, tested in `src/test/calories.test.ts`; screens never recompute it. Why: one source for the deficit/surplus rule.
+- Signed-in screens read and write through `src/lib/fit-data.ts` (browser client, row-level security, TanStack Query); pages use `useFit()`. Why: one place for queries and cache invalidation.
+- Signed-in pages live under `src/routes/_authenticated/_shell/` (nav + profile-complete check); `/onboarding` sits outside the shell. Why: people without a profile must not reach the app screens.
+- Weight is stored in pounds and height in inches. Why: the owner chose imperial units.
+- The app is dark-only: `class="dark"` on `<html>`, tokens in the `.dark` block; deficit uses `loss` tokens, surplus uses `surplus` tokens.
