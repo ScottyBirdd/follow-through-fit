@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(profileQuery),
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="p-6 text-sm text-destructive">{error.message}</p>
+    <p className="p-6 text-sm text-destructive">{error instanceof Error ? error.message : "Something went wrong."}</p>
   ),
   notFoundComponent: () => <p className="p-6 text-sm">Page not found.</p>,
   component: Onboarding,

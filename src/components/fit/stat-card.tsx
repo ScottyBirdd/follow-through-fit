@@ -22,8 +22,8 @@ export function StatCard({
 }) {
   return (
     <div className={cn("animate-fade-up rounded-2xl border border-border bg-card p-4", className)}>
-      <div className="flex items-center justify-between gap-2">
-        <p className="min-w-0 truncate text-xs font-medium tracking-wide text-muted-foreground uppercase">
+      <div className="flex items-start justify-between gap-2">
+        <p className="min-w-0 text-xs leading-tight font-medium tracking-wide text-muted-foreground uppercase">
           {label}
         </p>
         <Icon

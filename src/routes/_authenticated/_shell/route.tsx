@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_authenticated/_shell")({
   ),
   errorComponent: ({ error, reset }: ErrorComponentProps) => (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
-      <p className="text-sm text-muted-foreground">We couldn't load your data. {error.message}</p>
+      <p className="text-sm text-muted-foreground">We couldn&apos;t load your data. {error instanceof Error ? error.message : ""}</p>
       <button
         onClick={reset}
         className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
